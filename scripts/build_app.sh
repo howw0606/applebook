@@ -1,6 +1,6 @@
 #!/bin/zsh
-# bookmac.app 을 build/ 에 만든다.  사용법: ./scripts/build_app.sh [--install]
-# bookmac.xcodeproj 를 팀(S49PHC8P8R)으로 서명해 빌드하므로 iCloud 동기화가 켜진다.
+# applebook.app 을 build/ 에 만든다.  사용법: ./scripts/build_app.sh [--install]
+# applebook.xcodeproj 를 팀(S49PHC8P8R)으로 서명해 빌드하므로 iCloud 동기화가 켜진다.
 # 프로비저닝 프로파일은 Xcode가 알아서 만들고 갱신한다(Xcode에 개발자 계정이 로그인돼 있어야 함).
 set -euo pipefail
 cd "${0:A:h}/.."
@@ -20,18 +20,18 @@ if [[ ! -f Resources/AppIcon.icns || Support/AppIcon-source.png -nt Resources/Ap
   rm -rf "$TMP"
 fi
 
-xcodebuild -project bookmac.xcodeproj -scheme "bookmac macOS" -configuration Release -destination "generic/platform=macOS" \
+xcodebuild -project applebook.xcodeproj -scheme "applebook macOS" -configuration Release -destination "generic/platform=macOS" \
   -derivedDataPath build/DerivedData -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
   -quiet build
 
-APP=build/bookmac.app
+APP=build/applebook.app
 rm -rf "$APP"
-ditto build/DerivedData/Build/Products/Release/bookmac.app "$APP"
+ditto build/DerivedData/Build/Products/Release/applebook.app "$APP"
 codesign --verify --strict "$APP"
 echo "✅ $APP"
 
 if (( INSTALL )); then
-  rm -rf /Applications/bookmac.app
-  ditto "$APP" /Applications/bookmac.app
-  echo "✅ /Applications/bookmac.app"
+  rm -rf /Applications/applebook.app /Applications/bookmac.app   # bookmac은 예전 이름
+  ditto "$APP" /Applications/applebook.app
+  echo "✅ /Applications/applebook.app"
 fi

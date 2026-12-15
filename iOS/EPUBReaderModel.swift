@@ -71,9 +71,11 @@ private enum NavTarget {
     case start, end
     case offset(Int)
     case fragment(String)
+    case search(Int, Int)
 
     var js: [String: Any] {
         switch self {
+        case .search(let s, let e): ["kind": "search", "start": s, "end": e]
         case .start: ["kind": "start"]
         case .end: ["kind": "end"]
         case .offset(let o): ["kind": "offset", "offset": o]
@@ -98,6 +100,7 @@ final class EPUBReaderModel: NSObject, Identifiable {
     @ObservationIgnored private var pendingTarget = NavTarget.start
     @ObservationIgnored private var cumulativeWeights: [Double] = []
     @ObservationIgnored private var totalWeight = 1.0
+    @ObservationIgnored private var indexer: TextIndexer?
 
     private(set) var book: EPUBBook?
     private(set) var bookID: String?
@@ -108,10 +111,17 @@ final class EPUBReaderModel: NSObject, Identifiable {
     private(set) var pageCount = 1
     private(set) var offset = 0
     private(set) var hasSelection = false
+    /// 장을 불러와 쪽을 나누는 중(긴 장은 잠깐 걸린다).
+    private(set) var isLoadingPage = true
     private(set) var currentBookmarkID: String?
     var chromeVisible = true
     /// 탭한 형광펜(색 바꾸기·메모·지우기 메뉴).
     var tappedHighlight: EPUBHighlight?
+    var searchQuery = ""
+    private(set) var searchResults: [EPUBSearchHit] = []
+    private(set) var searchedQuery = ""
+    /// 책 본문을 모으는 중이면 0...1.
+    private(set) var searchProgress: Double?
 
     var settings = EPUBSettings.load() {
         didSet {
@@ -174,6 +184,10 @@ final class EPUBReaderModel: NSObject, Identifiable {
             watcher = FileWatcher(url: store.fileURL(BookStore.epubKey(prepared.id))) { [weak self] in
                 self?.reloadFromDisk()
             }
+            // 화면에 붙기 전(크기 0)에 쪽을 나누면 빈 쪽이 잠깐 보이므로 크기가 정해질 때까지 기다린다.
+            for _ in 0..<40 where webView.bounds.width < 1 {
+                try? await Task.sleep(for: .milliseconds(50))
+            }
             if let position = annotations.position, book.spine.indices.contains(position.spine) {
                 go(spine: position.spine, target: .offset(position.offset))
             } else {
@@ -207,6 +221,7 @@ final class EPUBReaderModel: NSObject, Identifiable {
             return
         }
         isReady = false
+        isLoadingPage = true
         loadedSpine = spine
         spineIndex = spine
         pendingTarget = target
@@ -218,6 +233,40 @@ final class EPUBReaderModel: NSObject, Identifiable {
     func go(to item: TOCItem) {
         guard let url = item.url, let i = book?.spineIndex(for: url) else { return }
         if let f = url.fragment, !f.isEmpty { go(spine: i, target: .fragment(f)) } else { go(spine: i, target: .start) }
+    }
+
+    // MARK: - 검색
+
+    /// 책 전체에서 찾는다. 처음 한 번은 장마다 본문을 모으느라 시간이 걸린다.
+    func search() {
+        let query = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let book, !query.isEmpty else { return clearSearch() }
+        let indexer = self.indexer ?? TextIndexer(book: book)
+        self.indexer = indexer
+        searchProgress = 0
+        let titles = book.spine.indices.map { book.chapterTitle($0) }
+        Task {
+            let texts = await indexer.texts { [weak self] p in self?.searchProgress = p }
+            let results = await Task.detached(priority: .userInitiated) {
+                EPUBSearch.find(query, in: texts, titles: titles)
+            }.value
+            guard query == searchQuery.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
+            searchResults = results
+            searchedQuery = query
+            searchProgress = nil
+        }
+    }
+
+    func clearSearch() {
+        searchResults = []
+        searchedQuery = ""
+        searchProgress = nil
+        js("bm.clearSearch && bm.clearSearch()")
+    }
+
+    func go(to hit: EPUBSearchHit) {
+        chromeVisible = false
+        go(spine: hit.spine, target: .search(hit.start, hit.end))
     }
 
     func go(to highlight: EPUBHighlight) { go(spine: highlight.spine, target: .offset(highlight.start)) }
@@ -391,15 +440,19 @@ extension EPUBReaderModel: WKScriptMessageHandler, WKNavigationDelegate {
         guard let body = message.body as? [String: Any], let type = body["type"] as? String, let book else { return }
         switch type {
         case "page":
-            page = (body["page"] as? NSNumber)?.intValue ?? 0
+            isLoadingPage = false
+            let newPage = (body["page"] as? NSNumber)?.intValue ?? 0
+            // 직접 쪽을 넘기면 위·아래 막대를 숨긴다(가운데를 탭하면 다시 나온다).
+            if body["user"] as? Bool == true { chromeVisible = false }
+            page = newPage
             pageCount = max(1, (body["pageCount"] as? NSNumber)?.intValue ?? 1)
             offset = (body["offset"] as? NSNumber)?.intValue ?? 0
             schedulePositionSave()
             refreshBookmarkState()
         case "nextChapter":
-            if spineIndex + 1 < book.spine.count { go(spine: spineIndex + 1, target: .start) }
+            if spineIndex + 1 < book.spine.count { chromeVisible = false; go(spine: spineIndex + 1, target: .start) }
         case "prevChapter":
-            if spineIndex > 0 { go(spine: spineIndex - 1, target: .end) }
+            if spineIndex > 0 { chromeVisible = false; go(spine: spineIndex - 1, target: .end) }
         case "selection":
             hasSelection = (body["has"] as? Bool) ?? false
         case "tapCenter":

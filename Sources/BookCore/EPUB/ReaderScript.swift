@@ -13,7 +13,7 @@ public enum ReaderScript {
   if (TOUCH) {
     var vp = document.querySelector('meta[name=viewport]');
     if (!vp) { vp = document.createElement('meta'); vp.name = 'viewport'; (document.head || document.documentElement).appendChild(vp); }
-    vp.content = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';
+    vp.content = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no, viewport-fit=cover';
   }
 
   var THEMES = {
@@ -43,6 +43,8 @@ public enum ReaderScript {
   function css() {
     var t = THEMES[S.theme] || THEMES.light;
     var M = Math.round(S.margin), n = cols(), H = window.innerHeight;
+    // iOS WebKit은 column-count:1만으로는 쪽을 나누지 않으므로 단 폭도 적어 준다.
+    var colW = Math.max(40, Math.floor((W() - 2 * M - (n - 1) * 2 * M) / n));
     var ff = S.fontFamily ? 'font-family:' + S.fontFamily + '!important;' : '';
     var lh = S.lineHeight > 0 ? 'line-height:' + S.lineHeight + '!important;' : '';
     var out = '';
@@ -50,7 +52,7 @@ public enum ReaderScript {
     out += 'html:not(.bm-ready) body{visibility:hidden!important;}';
     out += 'body{box-sizing:border-box!important;height:100vh!important;width:100vw!important;min-width:0!important;max-width:none!important;margin:0!important;' +
            'padding:' + TOP + 'px ' + M + 'px ' + BOTTOM + 'px ' + M + 'px!important;' +
-           'column-count:' + n + '!important;column-gap:' + (2 * M) + 'px!important;column-fill:auto!important;column-rule:none!important;' +
+           'column-count:' + n + '!important;column-width:' + colW + 'px!important;column-gap:' + (2 * M) + 'px!important;column-fill:auto!important;column-rule:none!important;' +
            'background:' + t.bg + '!important;color:' + t.fg + '!important;overflow:visible!important;' + ff + lh + '}';
     if (ff) out += 'body *:not(code):not(pre):not(kbd):not(samp){' + ff + '}';
     if (lh) out += 'body p,body li,body div,body blockquote,body span,body dd,body dt,body td{' + lh + '}';
@@ -155,7 +157,8 @@ public enum ReaderScript {
   function animOK() {
     return S.animate && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
-  function report() { post({ type: 'page', page: page, pageCount: pageCount(), offset: anchor }); }
+  // user: 사용자가 직접 넘긴 쪽인지(앱이 막대를 숨길 때 쓴다).
+  function report(user) { post({ type: 'page', page: page, pageCount: pageCount(), offset: anchor, user: !!user }); }
   function clearTransform() {
     var b = document.body;
     b.style.removeProperty('transition');
@@ -181,7 +184,7 @@ public enum ReaderScript {
     detachAnim();
     clearTransform();
     anchor = firstVisibleOffset();
-    report();
+    report(true);
   }
   function stopAnim() { finishAnim(); }
 
@@ -198,7 +201,7 @@ public enum ReaderScript {
       clearTransform();
       el.scrollLeft = target;
       anchor = firstVisibleOffset();
-      report();
+      report(true);
       return;
     }
     b.style.setProperty('transition', 'none', 'important');
@@ -221,7 +224,7 @@ public enum ReaderScript {
     page = Math.max(0, Math.min(n - 1, p | 0));
     root().scrollLeft = page * W();
     if (!keepAnchor) anchor = firstVisibleOffset();
-    post({ type: 'page', page: page, pageCount: n, offset: anchor });
+    report();
   }
   function relayout() {
     if (!started) return;

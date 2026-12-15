@@ -437,7 +437,7 @@ final class ReaderModel: NSObject, ObservableObject {
 
     func js(_ script: String) {
         webView.evaluateJavaScript(script) { _, error in
-            if let error { NSLog("bookmac JS error: \(error.localizedDescription) — \(script.prefix(80))") }
+            if let error { NSLog("applebook JS error: \(error.localizedDescription) — \(script.prefix(80))") }
         }
     }
 

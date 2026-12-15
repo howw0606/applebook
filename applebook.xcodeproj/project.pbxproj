@@ -12,15 +12,15 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A1B2C3D4E5F6000000000004 /* bookmac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = bookmac.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A1B2C3D4E5F6000000000005 /* bookmac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = bookmac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F6000000000004 /* applebook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = applebook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F6000000000005 /* applebook.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = applebook.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A1B2C3D4E5F6000000000006 /* macOS App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			name = "macOS App";
-			path = Sources/bookmac;
+			path = Sources/applebook;
 			sourceTree = "<group>";
 		};
 		A1B2C3D4E5F6000000000007 /* Resources */ = {
@@ -69,8 +69,8 @@
 		A1B2C3D4E5F6000000000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A1B2C3D4E5F6000000000004 /* bookmac.app */,
-				A1B2C3D4E5F6000000000005 /* bookmac.app */,
+				A1B2C3D4E5F6000000000004 /* applebook.app */,
+				A1B2C3D4E5F6000000000005 /* applebook.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -78,9 +78,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		A1B2C3D4E5F6000000000009 /* bookmac macOS */ = {
+		A1B2C3D4E5F6000000000009 /* applebook macOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A1B2C3D4E5F6000000000019 /* Build configuration list for PBXNativeTarget "bookmac macOS" */;
+			buildConfigurationList = A1B2C3D4E5F6000000000019 /* Build configuration list for PBXNativeTarget "applebook macOS" */;
 			buildPhases = (
 				A1B2C3D4E5F600000000000A /* Sources */,
 				A1B2C3D4E5F600000000000B /* Frameworks */,
@@ -94,17 +94,17 @@
 				A1B2C3D4E5F6000000000006 /* macOS App */,
 				A1B2C3D4E5F6000000000007 /* Resources */,
 			);
-			name = "bookmac macOS";
+			name = "applebook macOS";
 			packageProductDependencies = (
 				A1B2C3D4E5F600000000000D /* BookCore */,
 			);
-			productName = bookmac;
-			productReference = A1B2C3D4E5F6000000000004 /* bookmac.app */;
+			productName = applebook;
+			productReference = A1B2C3D4E5F6000000000004 /* applebook.app */;
 			productType = "com.apple.product-type.application";
 		};
-		A1B2C3D4E5F600000000000F /* bookmac iOS */ = {
+		A1B2C3D4E5F600000000000F /* applebook iOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = A1B2C3D4E5F600000000001C /* Build configuration list for PBXNativeTarget "bookmac iOS" */;
+			buildConfigurationList = A1B2C3D4E5F600000000001C /* Build configuration list for PBXNativeTarget "applebook iOS" */;
 			buildPhases = (
 				A1B2C3D4E5F6000000000010 /* Sources */,
 				A1B2C3D4E5F6000000000011 /* Frameworks */,
@@ -117,12 +117,12 @@
 			fileSystemSynchronizedGroups = (
 				A1B2C3D4E5F6000000000008 /* iOS App */,
 			);
-			name = "bookmac iOS";
+			name = "applebook iOS";
 			packageProductDependencies = (
 				A1B2C3D4E5F6000000000013 /* BookCore */,
 			);
-			productName = bookmac;
-			productReference = A1B2C3D4E5F6000000000005 /* bookmac.app */;
+			productName = applebook;
+			productReference = A1B2C3D4E5F6000000000005 /* applebook.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -135,7 +135,7 @@
 				LastSwiftUpdateCheck = 2700;
 				LastUpgradeCheck = 2700;
 			};
-			buildConfigurationList = A1B2C3D4E5F6000000000016 /* Build configuration list for PBXProject "bookmac" */;
+			buildConfigurationList = A1B2C3D4E5F6000000000016 /* Build configuration list for PBXProject "applebook" */;
 			developmentRegion = ko;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -152,8 +152,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				A1B2C3D4E5F6000000000009 /* bookmac macOS */,
-				A1B2C3D4E5F600000000000F /* bookmac iOS */,
+				A1B2C3D4E5F6000000000009 /* applebook macOS */,
+				A1B2C3D4E5F600000000000F /* applebook iOS */,
 			);
 		};
 /* End PBXProject section */
@@ -226,22 +226,22 @@
 		A1B2C3D4E5F600000000001A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Config/bookmac.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Config/applebook.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = S49PHC8P8R;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/Info-macOS.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = bookmac;
+				INFOPLIST_KEY_CFBundleDisplayName = applebook;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.taekyung.bookmac;
-				PRODUCT_NAME = bookmac;
+				PRODUCT_NAME = applebook;
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -251,22 +251,22 @@
 		A1B2C3D4E5F600000000001B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Config/bookmac.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Config/applebook.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = S49PHC8P8R;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/Info-macOS.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = bookmac;
+				INFOPLIST_KEY_CFBundleDisplayName = applebook;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.taekyung.bookmac;
-				PRODUCT_NAME = bookmac;
+				PRODUCT_NAME = applebook;
 				SDKROOT = macosx;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -277,13 +277,13 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Config/bookmac.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Config/applebook.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = S49PHC8P8R;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/Info-iOS.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = bookmac;
+				INFOPLIST_KEY_CFBundleDisplayName = applebook;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -293,7 +293,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.taekyung.bookmac;
-				PRODUCT_NAME = bookmac;
+				PRODUCT_NAME = applebook;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -306,13 +306,13 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				CODE_SIGN_ENTITLEMENTS = Config/bookmac.entitlements;
+				CODE_SIGN_ENTITLEMENTS = Config/applebook.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = S49PHC8P8R;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Config/Info-iOS.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = bookmac;
+				INFOPLIST_KEY_CFBundleDisplayName = applebook;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -322,7 +322,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.taekyung.bookmac;
-				PRODUCT_NAME = bookmac;
+				PRODUCT_NAME = applebook;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -334,7 +334,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		A1B2C3D4E5F6000000000016 /* Build configuration list for PBXProject "bookmac" */ = {
+		A1B2C3D4E5F6000000000016 /* Build configuration list for PBXProject "applebook" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A1B2C3D4E5F6000000000017 /* Debug */,
@@ -343,7 +343,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A1B2C3D4E5F6000000000019 /* Build configuration list for PBXNativeTarget "bookmac macOS" */ = {
+		A1B2C3D4E5F6000000000019 /* Build configuration list for PBXNativeTarget "applebook macOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A1B2C3D4E5F600000000001A /* Debug */,
@@ -352,7 +352,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		A1B2C3D4E5F600000000001C /* Build configuration list for PBXNativeTarget "bookmac iOS" */ = {
+		A1B2C3D4E5F600000000001C /* Build configuration list for PBXNativeTarget "applebook iOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A1B2C3D4E5F600000000001D /* Debug */,

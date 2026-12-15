@@ -88,7 +88,7 @@ final class LibraryModel {
         }
     }
 
-    /// 다른 앱에서 "bookmac로 열기"한 PDF·EPUB는 서재에 넣고 바로 연다.
+    /// 다른 앱에서 "applebook로 열기"한 PDF·EPUB는 서재에 넣고 바로 연다.
     func handleOpen(_ url: URL) {
         let ext = url.pathExtension.lowercased()
         guard ext == "pdf" || ext == "epub" else { return }

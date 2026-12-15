@@ -145,6 +145,7 @@ struct PDFCard: View {
     var progress: Double?
     /// 아직 이 맥에 풀지 않은 iCloud 서재의 EPUB. 표지 대신 제목을 그린다.
     var isEPUB = false
+    var uploadError: String?
     @State private var image: NSImage?
     @State private var hovering = false
 
@@ -153,6 +154,7 @@ struct PDFCard: View {
         url = item.url
         title = item.title
         isEPUB = item.isEPUB
+        uploadError = item.uploadError
         subtitle = (item.isEPUB ? "EPUB · " : "PDF · ")
             + ByteCountFormatter.string(fromByteCount: Int64(item.size), countStyle: .file)
         isDownloaded = item.isDownloaded
@@ -197,10 +199,18 @@ struct PDFCard: View {
             Text(title)
                 .font(.callout.weight(.semibold))
                 .lineLimit(2)
-            Text(subtitle)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
+            if let uploadError {
+                // iCloud에 못 올린 책은 다른 기기에 보이지 않으므로 알려 준다.
+                Label("iCloud에 못 올림", systemImage: "exclamationmark.icloud")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+                    .help(uploadError)
+            } else {
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
             if let progress {
                 HStack(spacing: 6) {
                     ProgressView(value: progress)

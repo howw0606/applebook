@@ -29,6 +29,7 @@ final class LibraryStore: ObservableObject {
 
     private init() {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        // 앱 이름이 bookmac일 때부터 쓰던 폴더라 그대로 둔다.
         baseDir = support.appendingPathComponent("bookmac", isDirectory: true)
         try? FileManager.default.createDirectory(at: booksDir, withIntermediateDirectories: true)
         load()

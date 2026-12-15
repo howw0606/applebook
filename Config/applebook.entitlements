@@ -2,7 +2,7 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <!-- 첫 번째가 bookmac 서재. 두 번째는 예전 PORtia 서재로, 한 번 옮겨 올 때만 읽는다. -->
+    <!-- 첫 번째가 applebook 서재. 두 번째는 예전 PORtia 서재로, 한 번 옮겨 올 때만 읽는다. -->
     <key>com.apple.developer.icloud-container-identifiers</key>
     <array>
         <string>iCloud.com.taekyung.bookmac</string>

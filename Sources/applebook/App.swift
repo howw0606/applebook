@@ -9,7 +9,7 @@ struct BookmacApp: App {
     @StateObject private var library = LibraryStore.shared
 
     var body: some Scene {
-        Window("bookmac 서재", id: "library") {
+        Window("applebook 서재", id: "library") {
             LibraryView()
                 .environmentObject(library)
         }
@@ -17,7 +17,7 @@ struct BookmacApp: App {
         .commands { AppCommands() }
 
         // 읽기 창: EPUB와 PDF를 탭으로 열고, 두 권을 나란히 볼 수 있다.
-        Window("bookmac", id: "pdf") {
+        Window("applebook", id: "pdf") {
             RootView(app: AppModel.shared)
                 .frame(minWidth: 640, minHeight: 480)
         }

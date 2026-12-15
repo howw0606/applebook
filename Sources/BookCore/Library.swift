@@ -4,11 +4,12 @@ import Observation
 /// 책 PDF와 책 데이터(JSON)를 두는 곳.
 ///
 /// iCloud에 로그인돼 있으면 앱 전용 iCloud 컨테이너를 쓴다. 맥과 iPhone·iPad가 같은 컨테이너를
-/// 보므로 서버 없이 동기화된다. PDF는 `Documents`(Finder와 파일 앱에 "bookmac" 폴더로 보임)에,
+/// 보므로 서버 없이 동기화된다. PDF는 `Documents`(Finder와 파일 앱에 "applebook" 폴더로 보임)에,
 /// 책 데이터는 사용자에게 안 보이는 `Data`에 둔다. iCloud를 쓸 수 없으면 기기 안에 저장한다.
 public struct Library: Sendable {
+    /// 앱 이름을 applebook으로 바꾸기 전에 만든 ID라 그대로 쓴다(바꾸면 iCloud 서재가 새로 생긴다).
     public static let containerID = "iCloud.com.taekyung.bookmac"
-    /// 앱 이름이 PORtia였을 때 쓰던 컨테이너. 처음 한 번 bookmac 서재로 옮겨 온다.
+    /// 앱 이름이 PORtia였을 때 쓰던 컨테이너. 처음 한 번 applebook 서재로 옮겨 온다.
     public static let legacyContainerID = "iCloud.com.taekyung.portia"
 
     /// 책 PDF를 두는 폴더.
@@ -47,7 +48,7 @@ public struct Library: Sendable {
         return library
     }
 
-    /// 예전 PORtia iCloud 서재의 PDF와 책 데이터를 bookmac 서재로 복사한다. 원본은 그대로 둔다.
+    /// 예전 PORtia iCloud 서재의 PDF와 책 데이터를 applebook 서재로 복사한다. 원본은 그대로 둔다.
     /// 아직 기기에 없는 파일은 조정된 읽기가 내려받으므로 오래 걸릴 수 있어 백그라운드에서 한다.
     private func migrateLegacyContainer() {
         let fileManager = FileManager.default
@@ -198,6 +199,8 @@ public final class LibraryIndex {
         public var downloadProgress: Double?
         public var modified: Date
         public var size: Int
+        /// iCloud에 올리지 못한 까닭(예: iCloud 저장 공간 부족). 다른 기기에는 보이지 않는다.
+        public var uploadError: String?
 
         public var id: URL { url }
         public var title: String { url.deletingPathExtension().lastPathComponent }
@@ -260,7 +263,8 @@ public final class LibraryIndex {
         items = files.filter { ["pdf", "epub"].contains($0.pathExtension.lowercased()) }.map { url in
             let values = try? url.resourceValues(forKeys: Set(keys))
             return Item(url: url, isDownloaded: true, downloadProgress: nil,
-                        modified: values?.contentModificationDate ?? .distantPast, size: values?.fileSize ?? 0)
+                        modified: values?.contentModificationDate ?? .distantPast, size: values?.fileSize ?? 0,
+                        uploadError: nil)
         }
         .sorted { $0.modified > $1.modified }
     }
@@ -285,7 +289,9 @@ public final class LibraryIndex {
                 isDownloaded: downloaded,
                 downloadProgress: downloading && !downloaded ? (percent ?? 0) / 100 : nil,
                 modified: item.value(forAttribute: NSMetadataItemFSContentChangeDateKey) as? Date ?? .distantPast,
-                size: (item.value(forAttribute: NSMetadataItemFSSizeKey) as? NSNumber)?.intValue ?? 0
+                size: (item.value(forAttribute: NSMetadataItemFSSizeKey) as? NSNumber)?.intValue ?? 0,
+                uploadError: (item.value(forAttribute: NSMetadataUbiquitousItemUploadingErrorKey) as? NSError)?
+                    .localizedDescription
             ))
         }
         items = pdfs.sorted { $0.modified > $1.modified }

@@ -61,7 +61,7 @@ struct LibraryView: View {
                     .refreshable { model.index.refresh() }
                 }
             }
-            .navigationTitle("bookmac")
+            .navigationTitle("applebook")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     if let library = model.library {
@@ -107,7 +107,7 @@ struct LibraryView: View {
 
     private var emptyDescription: String {
         if model.library?.isICloud == true {
-            return "맥의 bookmac에서 연 PDF·EPUB는 자동으로 여기에 보입니다. 여기서 가져온 책도 모든 기기에서 보입니다."
+            return "맥의 applebook에서 연 PDF·EPUB는 자동으로 여기에 보입니다. 여기서 가져온 책도 모든 기기에서 보입니다."
         }
         return "iCloud에 로그인하면 맥과 책·밑줄이 동기화됩니다. 지금은 이 기기에만 저장됩니다."
     }
