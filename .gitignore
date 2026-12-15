@@ -1,0 +1,32 @@
+# 빌드 결과물 (scripts/build_app.sh, xcodebuild, swift build)
+build/
+.build/
+DerivedData/
+*.xcarchive
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+# SwiftPM
+.swiftpm/
+
+# Xcode 사용자별 설정
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# macOS
+.DS_Store
+._*
+
+# 편집기
+.vscode/
+.idea/
+*.swp
+*~
+
+# 로컬 전용 설정·비밀 정보
+.env
+.env.*
+.claude/settings.local.json
